@@ -1,0 +1,22 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.suo
+*.user
+
+# Docker volumes（不上传本地数据）
+data/
+
+# Claude 本地配置
+.claude/
+
+# 系统文件
+.DS_Store
+Thumbs.db

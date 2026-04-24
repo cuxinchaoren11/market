@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: 6379
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+
+        - id: product-service
+          uri: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+
+        - id: seckill-service
+          uri: ${SECKILL_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/seckill/**
+          filters:
+            - StripPrefix=1
+
+        - id: order-service
+          uri: ${ORDER_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+
+jwt:
+  secret: ${JWT_SECRET:market-seckill-jwt-secret-key-2024-very-long-string}
+
+# 令牌桶限流配置 (每秒最大请求数)
+rate-limit:
+  # 秒杀接口：100 req/s，其余：500 req/s
+  seckill-replenish-rate: 100
+  seckill-burst-capacity: 200
+  default-replenish-rate: 500
+  default-burst-capacity: 1000
